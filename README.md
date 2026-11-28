@@ -41,7 +41,7 @@ More details are in the paper, section *Methodology / Deep learning*.
 ├── Makefile        # Every command (install, run, test, Docker)
 ├── data/           # NIR spectra (.mat) and scaled targets (.csv)
 ├── docs/images/    # Figures used in this README
-├── env/            # requirements, conda environment, Dockerfile
+├── env/            # Dockerfile
 ├── matlab/         # PLS / chemometrics functions
 ├── scripts/        # Calibration entry points (Python script, MATLAB live script)
 ├── src/            # Architectures (IPA, DeepSpectra) and training pipeline
@@ -55,7 +55,8 @@ Install [MATLAB R2022b](https://www.mathworks.com/products/new_products/release2
 
 ### Python (IPA and DeepSpectra)
 The Python environment uses Python 3.13 and TensorFlow 2.21 (Keras 3), the latest stable releases as of November 2026.
-Environment files live in `env/` and every command goes through the `Makefile`:
+Dependencies are declared in `pyproject.toml` and locked in `uv.lock`, managed with [uv](https://docs.astral.sh/uv/);
+every command goes through the `Makefile`:
 
 ```bash
 make help
@@ -71,22 +72,14 @@ make docker-run
 ```
 
 #### Local virtualenv
-Creates `.venv` (with [uv](https://docs.astral.sh/uv/) if installed, otherwise `python3.13 -m venv`) and launches the calibration:
+Requires [uv](https://docs.astral.sh/uv/getting-started/installation/), which also installs Python 3.13 if needed.
+Creates `.venv` from `uv.lock` and launches the calibration:
 ```bash
 make run
 ```
 
-#### Conda
-Requires miniconda/anaconda.
-```bash
-make conda-env
-```
-```bash
-make run-conda
-```
-
 #### GPU
-On Linux, replace `tensorflow` with `tensorflow[and-cuda]` in `env/requirements.txt` (CUDA 12 and cuDNN 9 are installed by pip).
+On Linux, `uv sync --extra gpu` installs `tensorflow[and-cuda]` (CUDA 12 and cuDNN 9 wheels from PyPI).
 
 ### Tests
 Fast tests use small synthetic data and run in about 20 seconds:

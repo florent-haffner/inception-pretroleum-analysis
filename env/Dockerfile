@@ -4,8 +4,6 @@ FROM python:3.13-slim-trixie
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1 \
     MPLBACKEND=Agg \
     TF_CPP_MIN_LOG_LEVEL=2 \
     MPLCONFIGDIR=/tmp/matplotlib \
@@ -13,9 +11,13 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-# Install dependencies first to benefit from layer caching
-COPY env/requirements.txt env/requirements.txt
-RUN pip install -r env/requirements.txt
+# Install dependencies first to benefit from layer caching: exact versions from uv.lock, into /app/.venv
+COPY --from=ghcr.io/astral-sh/uv:0.13.10 /uv /usr/local/bin/uv
+ENV UV_NO_CACHE=1 \
+    UV_PYTHON_DOWNLOADS=never \
+    PATH="/app/.venv/bin:$PATH"
+COPY pyproject.toml uv.lock .python-version ./
+RUN uv sync --locked --no-dev
 
 # Run as an unprivileged user
 RUN useradd --create-home --uid 1000 app && mkdir -p /app/model && chmod 777 /app/model
