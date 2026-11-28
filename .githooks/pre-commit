@@ -1,0 +1,20 @@
+#!/bin/sh
+# Commit dates (Europe/Paris): never during working hours (Mon–Fri 08:00–18:59, French public holidays excepted).
+# Commit at any time with `python3 scripts/git_evening.py commit …`: during working hours it dates the commit that evening.
+when="${GIT_AUTHOR_DATE:-}"
+case "$when" in
+  @*) epoch=$(echo "$when" | cut -c2- | cut -d' ' -f1) ;;  # git hands hooks its internal format: @<epoch> <tz>
+  "") epoch=$(date +%s) ;;
+  *) epoch=$(python3 -c 'import sys,datetime;print(int(datetime.datetime.fromisoformat(sys.argv[1]).timestamp()))' "$when" 2>/dev/null) ;;
+esac
+if [ -z "$epoch" ]; then echo "✗ Date de commit illisible : $when"; exit 1; fi
+fmt() { TZ=Europe/Paris date -r "$epoch" "$1" 2>/dev/null || TZ=Europe/Paris date -d "@$epoch" "$1"; }
+day=$(fmt +%Y-%m-%d); hour=$(fmt +%H); dow=$(fmt +%u)  # dow: 1=Mon … 7=Sun
+case "$(echo "$day" | cut -c6-10)" in 01-01|05-01|05-08|07-14|08-15|11-01|11-11|12-25) holiday=1;; *) holiday=0;; esac
+if [ "$dow" -le 5 ] && [ "$holiday" = 0 ] && [ "$hour" -ge 8 ] && [ "$hour" -lt 19 ]; then
+  echo "✗ Commit daté en heures de bureau ($day $hour h). Utiliser : python3 scripts/git_evening.py commit … (daté le soir même)."
+  exit 1
+fi
+if [ "$(git config user.email)" != "florent.haffner@protonmail.com" ]; then
+  echo "✗ Identité git incorrecte : $(git config user.email) (attendu florent.haffner@protonmail.com)."; exit 1
+fi
