@@ -22,11 +22,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # The Makefile uses uv to create .venv with Python 3.13
+      # The Makefile uses uv: Python from .python-version, dependencies from uv.lock
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
-          cache-dependency-glob: env/requirements*.txt
+          cache-dependency-glob: uv.lock
 
       - name: Install dependencies
         run: make venv-dev
