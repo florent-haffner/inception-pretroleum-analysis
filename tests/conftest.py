@@ -4,6 +4,9 @@ import os
 # Must be set before TensorFlow / matplotlib are imported
 os.environ.setdefault("MPLBACKEND", "Agg")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
+# oneDNN kernels abort or segfault at random in the real-data trainings on GitHub's x86 runners
+# (Intel Xeon and AMD EPYC alike, any Ubuntu image); the default Eigen kernels are stable
+os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
 
 import numpy as np
 import pytest
