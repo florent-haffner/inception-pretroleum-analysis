@@ -82,7 +82,7 @@ make run
 On Linux, `uv sync --extra gpu` installs `tensorflow[and-cuda]` (CUDA 12 and cuDNN 9 wheels from PyPI).
 
 ### Tests
-Fast tests use small synthetic data and run in about 20 seconds:
+Fast tests use small synthetic data and run in about 30 seconds:
 ```bash
 make test
 ```
@@ -98,7 +98,7 @@ The suite covers the architectures (output shapes, parameter counts, seeds), the
 - `basic_usage()`: the simplest usage,
 - `config_from_dict()`: change the configuration from a dictionary.
 
-To add another architecture, extend the classes in `src/model_utils/` (`ModelType`, `BaseModelConfig`, `BaseModelPipeline`) and register it in `ModelFactory` (`_registry` and `_config_registry`), or call `ModelFactory.register_model()`.
+To add another architecture, extend the classes in `src/model_utils/` (`ModelType`, `BaseModelConfig`, `BaseModelPipeline`) and register it in `ModelFactory` of `scripts/models-calibration.py` (`_registry` and `_config_registry`), or call `ModelFactory.register_model()`.
 
 ## Notes about the data
 
