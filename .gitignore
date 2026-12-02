@@ -5,3 +5,6 @@ model/
 
 **/__pycache__/
 .venv/
+
+# Local notes: never committed (docs/ is versioned)
+/notes/
