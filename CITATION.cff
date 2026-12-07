@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "IPA: A deep CNN based on Inception for Petroleum Analysis"
+type: software
+authors:
+  - family-names: Haffner
+    given-names: Florent
+    orcid: "https://orcid.org/0000-0002-0798-4431"
+repository-code: "https://github.com/florent-haffner/inception-pretroleum-analysis"
+keywords:
+  - deep learning
+  - convolutional neural network
+  - inception architecture
+  - near-infrared spectroscopy
+  - cetane number
+preferred-citation:
+  type: article
+  title: "IPA: A deep CNN based on Inception for Petroleum Analysis"
+  authors:
+    - family-names: Haffner
+      given-names: F.
+      orcid: "https://orcid.org/0000-0002-0798-4431"
+    - family-names: Lacoue-Negre
+      given-names: M.
+      orcid: "https://orcid.org/0000-0002-1092-2223"
+    - family-names: Pirayre
+      given-names: A.
+    - family-names: Gonçalves
+      given-names: D.
+    - family-names: Gornay
+      given-names: J.
+    - family-names: Moreaud
+      given-names: M.
+      orcid: "https://orcid.org/0000-0002-4908-401X"
+  journal: Fuel
+  volume: 379
+  start: 133016
+  year: 2025
+  month: 1
+  doi: "10.1016/j.fuel.2024.133016"
