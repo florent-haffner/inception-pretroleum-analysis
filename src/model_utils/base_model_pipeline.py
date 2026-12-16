@@ -13,8 +13,8 @@ from sklearn.preprocessing import StandardScaler
 from tqdm.keras import TqdmCallback
 
 from src.model_utils.base_model_config import BaseModelConfig
-from src.utils.plot_utils import plot_history
-from src.utils.regression_utils import cnn_prediction
+from src.evaluation.plots import plot_history
+from src.evaluation.regression import cnn_prediction
 
 warnings.filterwarnings("ignore")
 
