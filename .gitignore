@@ -8,3 +8,4 @@ model/
 
 # Local notes: never committed (docs/ is versioned)
 /notes/
+.DS_Store
