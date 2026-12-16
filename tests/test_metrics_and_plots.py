@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 from sklearn.metrics import r2_score
 
-from src.utils.plot_utils import plot_err, plot_history, plot_val
-from src.utils.regression_utils import cnn_prediction
+from src.evaluation.plots import plot_err, plot_history, plot_val
+from src.evaluation.regression import cnn_prediction
 
 
 class FakeModel:

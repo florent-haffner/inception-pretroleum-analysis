@@ -44,7 +44,10 @@ More details are in the paper, section *Methodology / Deep learning*.
 ├── env/            # Dockerfile
 ├── matlab/         # PLS / chemometrics functions
 ├── scripts/        # Calibration entry points (Python script, MATLAB live script)
-├── src/            # Architectures (IPA, DeepSpectra) and training pipeline
+├── src/
+│   ├── architectures/  # IPA, DeepSpectra and the Inception blocks they share
+│   ├── evaluation/     # Regression metrics (RMSEP, R²) and plots
+│   └── model_utils/    # Training pipeline, configuration, model types
 └── tests/          # pytest suite
 ```
 
