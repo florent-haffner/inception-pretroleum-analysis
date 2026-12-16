@@ -1,24 +1,13 @@
 import tensorflow as tf
 from tensorflow.keras import Model, initializers
 from tensorflow.keras.regularizers import L2
-from tensorflow.keras.layers import Conv1D, MaxPooling1D, Flatten
-from tensorflow.keras.layers import Dropout, BatchNormalization, Dense, LeakyReLU, Input
+from tensorflow.keras.layers import MaxPooling1D, Flatten
+from tensorflow.keras.layers import Dropout, BatchNormalization, Dense, Input
+
+from src.architectures.inception import BasicConv1D, InceptionModule
 
 
-class BasicConv1D(tf.keras.layers.Layer):
-    def __init__(self, filters, kernel_size, strides=1, **kwargs):
-        super(BasicConv1D, self).__init__()
-        self.conv = Conv1D(filters, kernel_size=kernel_size, strides=strides, **kwargs)
-        # Keras 3 changed the default slope from 0.3 to 0.2; keep the published value.
-        self.activation = LeakyReLU(negative_slope=0.3)
-
-    def call(self, x):
-        x = self.conv(x)
-        x = self.activation(x)
-        return x
-
-
-class Module_35x35(tf.keras.layers.Layer):
+class Module_35x35(InceptionModule):
     def __init__(self, in_channels: int, regularization_factor: float, seed_value: int):
         super(Module_35x35, self).__init__()
         self.branch1 = tf.keras.Sequential([
@@ -65,14 +54,6 @@ class Module_35x35(tf.keras.layers.Layer):
                         kernel_regularizer=L2(regularization_factor),
                         kernel_initializer=initializers.HeNormal(seed_value)),
         ])
-
-    def call(self, x):
-        branch1 = self.branch1(x)
-        branch2 = self.branch2(x)
-        branch3 = self.branch3(x)
-        branch4 = self.branch4(x)
-        out = tf.concat([branch1, branch2, branch3, branch4], axis=1)
-        return out
 
 
 class IPA(tf.keras.Model):
